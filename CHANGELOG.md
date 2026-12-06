@@ -1,3 +1,7 @@
+## 1.0.1
+
+- **Statistiques** : comptage anonyme des mondes actifs. Au chargement du monde par le Meneur, le système envoie une clé aléatoire propre au monde et les versions de Foundry et du système, rien d'autre.
+
 ## 1.0.0
 
 - Sortie officielle sur Foundry.

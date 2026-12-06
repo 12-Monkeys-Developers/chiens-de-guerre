@@ -39,6 +39,14 @@ export function registerSystemSettings() {
     default: {},
   })
 
+  // Clé aléatoire du monde pour le comptage anonyme des mondes actifs, tirée au premier lancement.
+  game.settings.register(SYSTEM.PACKAGE_ID, "worldKey", {
+    scope: "world",
+    config: false,
+    type: String,
+    default: "",
+  })
+
   game.settings.registerMenu(SYSTEM.PACKAGE_ID, "battleAdversariesMenu", {
     name: "CDG.settings.battleAdversaries.name",
     label: "CDG.settings.battleAdversaries.label",

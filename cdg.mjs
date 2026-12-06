@@ -129,6 +129,35 @@ Hooks.once("init", function () {
   console.info(helpers.Utils.log("Initialisé"))
 })
 
+/**
+ * Comptage anonyme des mondes actifs : une clé tirée au hasard pour le monde, et les versions de
+ * Foundry et du système. Lancé sans être attendu, un serveur muet ne retarde pas le chargement. Le
+ * développement local se reconnaît à sa version, « #{VERSION}# ».
+ */
+async function registerWorldCount() {
+  if (!game.user.isActiveGM) return
+  try {
+    let worldKey = game.settings.get(SYSTEM.PACKAGE_ID, "worldKey")
+    if (!worldKey) {
+      worldKey = foundry.utils.randomID(32)
+      await game.settings.set(SYSTEM.PACKAGE_ID, "worldKey", worldKey)
+    }
+    await fetch("https://worlds.qawstats.info/worlds-counter", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        register_key: SYSTEM.PACKAGE_ID,
+        world_key: worldKey,
+        foundry_version: `${game.release.generation}.${game.release.build}`,
+        system_name: game.system.id,
+        system_version: game.system.version,
+      }),
+    })
+  } catch (error) {
+    console.warn(helpers.Utils.log("Échec du comptage anonyme du monde"), error)
+  }
+}
+
 Hooks.once("ready", function () {
   const debug = game.settings.get(SYSTEM.PACKAGE_ID, "debugMode")
   // Toutes les catégories suivent le réglage ; on peut en couper une à la console, le contexte
@@ -138,6 +167,8 @@ Hooks.once("ready", function () {
   // Tableau de bord des joueurs : un singleton, jamais ouvert d'office — seul le bouton de la
   // barre latérale le fait apparaître.
   game.system.partySheet = new applications.CdgPartySheet()
+
+  registerWorldCount()
 
   console.info(helpers.Utils.log(game.i18n.localize("CDG.notif.ready")))
 })
