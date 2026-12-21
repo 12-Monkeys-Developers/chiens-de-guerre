@@ -1,14 +1,34 @@
-{{!-- Carte d'initiative : les dés lancés, celui qu'on garde, le détail des modificateurs et le total. --}}
-<section class="cdg chat-card initiative-card">
-  <header>
-    <h3>{{localize "CDG.combat.initiative.chatTitle"}}</h3>
-    <strong>{{name}}</strong>
+{{!
+  Carte d'initiative, habillée comme celle d'un test (`.cdg-roll-card`) : les dés lancés, celui qu'on garde en
+  évidence, puis le total — jamais une réussite ni un échec. Le détail redonne le dé conservé et chaque modificateur.
+}}
+<div class="cdg-roll-card initiative-card">
+
+  <header class="card-header">
+    <span class="test-name">{{localize "CDG.abilities.long.vivacite"}} / {{skillLabel}}</span>
+    <span class="card-rank">{{rankName}}</span>
   </header>
-  <p>{{skillLabel}} ({{rankName}}) : {{results}} — {{localize "CDG.combat.initiative.kept"}} <strong>{{kept}}</strong></p>
-  <ul>
-    {{#each parts as |part|}}
-      <li><span>{{part.label}}</span><strong>{{signed part.value}}</strong></li>
-    {{/each}}
-  </ul>
-  <div class="initiative-total">{{localize "CDG.label.long.initiative"}} <strong>{{total}}</strong></div>
-</section>
+
+  <div class="initiative-result">
+    <ol class="card-dice">
+      {{#each dice as |die|}}
+        <li><span class="die {{#if die.kept}}kept{{else}}discarded{{/if}}" {{#if die.kept}}data-tooltip="{{localize 'CDG.combat.initiative.kept'}}"{{/if}}>{{die.result}}</span></li>
+      {{/each}}
+    </ol>
+    <div class="initiative-total">
+      <span class="total-label"><i class="fa-solid fa-stopwatch" inert></i> {{localize "CDG.label.long.initiative"}}</span>
+      <strong class="total-value">{{total}}</strong>
+    </div>
+  </div>
+
+  <details class="card-detail">
+    <summary>{{localize "CDG.combat.initiative.totalBreakdown"}}</summary>
+    <ul>
+      <li><span class="part-label">{{localize "CDG.combat.initiative.kept"}}</span><span class="part-value">{{kept}}</span></li>
+      {{#each parts as |part|}}
+        <li><span class="part-label">{{part.label}}</span><span class="part-value">{{signed part.value}}</span></li>
+      {{/each}}
+    </ul>
+  </details>
+
+</div>

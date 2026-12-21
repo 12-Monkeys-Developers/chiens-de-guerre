@@ -2486,9 +2486,6 @@ cdg-toggle-switch[checked] thumb {
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
-.cdg.initiative-card h3 {
-  font-family: var(--cdg-font-text);
-}
 .cdg.dying-prompt-card button[data-action="rollSurvival"] {
   display: flex;
   width: auto;
@@ -2665,6 +2662,31 @@ cdg-toggle-switch[checked] thumb {
   color: var(--cdg-label);
   font-size: 0.8rem;
   text-align: center;
+}
+.cdg-roll-card.initiative-card .card-rank {
+  font-size: 0.85rem;
+  color: var(--cdg-muted);
+  white-space: nowrap;
+}
+.cdg-roll-card.initiative-card .initiative-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.cdg-roll-card.initiative-card .initiative-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.cdg-roll-card.initiative-card .total-label {
+  font-variant: small-caps;
+  color: var(--cdg-label);
+}
+.cdg-roll-card.initiative-card .total-value {
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--cdg-blood);
 }
 .cdg [data-action="rollTest"] {
   cursor: pointer;

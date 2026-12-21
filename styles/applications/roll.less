@@ -490,10 +490,6 @@
   }
 }
 
-.cdg.initiative-card h3 {
-  font-family: var(--cdg-font-text);
-}
-
 // Rappel du mourant : le bouton du jet de survie se détache du message et se centre sous lui.
 .cdg.dying-prompt-card button[data-action="rollSurvival"] {
   display: flex;
@@ -691,6 +687,39 @@
     color: var(--cdg-label);
     font-size: 0.8rem;
     text-align: center;
+  }
+
+  // Initiative : un total et non un verdict. Il fait face aux dés, sur la même ligne.
+  &.initiative-card {
+    .card-rank {
+      font-size: 0.85rem;
+      color: var(--cdg-muted);
+      white-space: nowrap;
+    }
+
+    .initiative-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .initiative-total {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .total-label {
+      font-variant: small-caps;
+      color: var(--cdg-label);
+    }
+
+    .total-value {
+      font-size: 1.9rem;
+      line-height: 1;
+      color: var(--cdg-blood);
+    }
   }
 }
 

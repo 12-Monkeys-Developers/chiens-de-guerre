@@ -1,6 +1,7 @@
 ## 1.0.1
 
 - **Statistiques** : comptage anonyme des mondes actifs. Au chargement du monde par le Meneur, le système envoie une clé aléatoire propre au monde et les versions de Foundry et du système, rien d'autre.
+- **Tchat** : la carte d'initiative reprend l'habillage des cartes de jet : les dés lancés, avec le dé conservé en évidence et les autres estompés, le total en grand, et le détail des modificateurs dans un volet dépliable.
 
 ## 1.0.0
 

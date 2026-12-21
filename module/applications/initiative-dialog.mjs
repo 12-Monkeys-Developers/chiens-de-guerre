@@ -173,6 +173,7 @@ export default class CdgInitiativeDialog extends HandlebarsApplicationMixin(Appl
     const roll = await new Roll(data.rankEntry.formula).evaluate()
     const results = roll.dice[0]?.results.map((result) => result.result) ?? []
     const kept = data.rankEntry.keep === "worst" ? Math.min(...results) : Math.max(...results)
+    const keptIndex = results.indexOf(kept)
     const total = kept + data.fixedTotal
 
     const updates = {}
@@ -188,10 +189,9 @@ export default class CdgInitiativeDialog extends HandlebarsApplicationMixin(Appl
     )
 
     const content = await foundry.applications.handlebars.renderTemplate(CHAT_TEMPLATE, {
-      name: combatant?.name ?? actor.name,
       skillLabel: data.initiativeSkillLabel,
       rankName: data.rankName,
-      results: results.join(", "),
+      dice: results.map((result, index) => ({ result, kept: index === keptIndex })),
       kept,
       parts: data.parts,
       total,
