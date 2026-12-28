@@ -2,6 +2,7 @@
 
 - **Fenêtre de jet** : l'effort et la passion ne sont débités qu'une fois le jet accepté. Dans une confrontation, un jet que le Meneur refusait ou qui ne lui parvenait pas coûtait quand même les points engagés, à chaque nouvel essai.
 - **Se dépasser** : même correction sur une carte de confrontation, le point de chaque réserve n'est dépensé qu'une fois la relance acceptée.
+- **Fiche de PNJ** : en mode Édition, un clic sur le portrait ouvre bien le choix de l'image. Le portrait était placé derrière l'en-tête, qui recevait le clic à sa place.
 
 ## 1.0.1
 
