@@ -1,3 +1,8 @@
+## 1.0.2
+
+- **Fenêtre de jet** : l'effort et la passion ne sont débités qu'une fois le jet accepté. Dans une confrontation, un jet que le Meneur refusait ou qui ne lui parvenait pas coûtait quand même les points engagés, à chaque nouvel essai.
+- **Se dépasser** : même correction sur une carte de confrontation, le point de chaque réserve n'est dépensé qu'une fois la relance acceptée.
+
 ## 1.0.1
 
 - **Statistiques** : comptage anonyme des mondes actifs. Au chargement du monde par le Meneur, le système envoie une clé aléatoire propre au monde et les versions de Foundry et du système, rien d'autre.

@@ -18,7 +18,7 @@ const TEMPLATES = `${SYSTEM.PATH}/templates/dialogs`
  *
  * Rien n'est écrit sur l'acteur avant que le joueur ne lance : la saisie vit dans `#draft`, et tout
  * ce qui s'en déduit est recalculé à chaque rendu dans `#derived`. Les réserves ne sont débitées
- * qu'au moment du jet.
+ * qu'une fois le jet accepté.
  */
 export default class CdgRollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @override */
@@ -71,7 +71,8 @@ export default class CdgRollDialog extends HandlebarsApplicationMixin(Applicatio
 
   /**
    * Remplace `CdgRoll.post` comme destination du jet — une confrontation de combat fusionne ainsi
-   * le test dans sa propre carte au lieu d'en poster une autonome.
+   * le test dans sa propre carte au lieu d'en poster une autonome. Rendre `false` signifie que le jet
+   * n'a pas été retenu : ni l'effort ni la passion ne sont alors débités.
    */
   #postHandler = null
 
@@ -482,10 +483,12 @@ export default class CdgRollDialog extends HandlebarsApplicationMixin(Applicatio
   }
 
   /**
-   * Lance le test : débite ce que le joueur a engagé, puis poste la carte.
+   * Lance le test et poste la carte, puis débite ce que le joueur a engagé.
    *
-   * Le test est figé avant la mise à jour de l'acteur, pour que la carte garde la valeur de la
-   * caractéristique telle qu'elle était au moment du calcul du seuil.
+   * L'effort et la passion ne sont débités qu'une fois le jet accepté : sur une carte de
+   * confrontation, le Meneur peut le refuser ou sa requête échouer, et un nouvel essai ferait payer
+   * deux fois. Ce qui est engagé est figé avant l'envoi, la saisie pouvant changer pendant l'attente ;
+   * les réserves, elles, sont relues au moment du débit.
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -512,13 +515,17 @@ export default class CdgRollDialog extends HandlebarsApplicationMixin(Applicatio
       companyHealing: this.#companyHealing ? { type: this.#companyHealing, applied: false } : null,
     })
 
-    const updates = {}
-    if (draft.effort > 0) updates[`system.abilities.${draft.abilityId}.value`] = derived.pool.value - draft.effort
-    Object.assign(updates, passionUpdates(actor, derived.passion.selected, draft.passionMode))
-    if (!foundry.utils.isEmpty(updates)) await actor.update(updates)
+    const { abilityId, effort, passionMode } = draft
+    const passion = derived.passion.selected
 
     const post = this.#postHandler ?? ((posted) => CdgRoll.post(posted))
-    await post(test)
+    if ((await post(test)) === false) return this.close()
+
+    const updates = {}
+    if (effort > 0) updates[`system.abilities.${abilityId}.value`] = Math.max(0, actor.system.abilities[abilityId].value - effort)
+    Object.assign(updates, passionUpdates(actor, passion, passionMode))
+    if (!foundry.utils.isEmpty(updates)) await actor.update(updates)
+
     await this.#afterRoll?.(test)
     return this.close()
   }

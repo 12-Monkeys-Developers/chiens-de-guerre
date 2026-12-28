@@ -728,7 +728,8 @@ export default class CdgConfrontation {
 
   /**
    * Se dépasser sur un sous-jet de la confrontation — même coût, même limite d'une fois par test,
-   * que sur un jet isolé (voir `CdgActor#spendPush`).
+   * que sur un jet isolé (voir `CdgActor#spendPush`). Le prix n'est payé qu'une fois le jet retenu
+   * par le Meneur : un refus ou une requête en échec ne coûte rien.
    * @param {PointerEvent} event
    * @param {ChatMessage} message
    */
@@ -742,10 +743,11 @@ export default class CdgConfrontation {
 
     const actor = await fromUuid(["attack", "damage"].includes(phase) ? state.attackerUuid : state.targetUuid)
     if (!actor) return ui.notifications.warn(game.i18n.localize("CDG.roll.notif.actorMissing"))
-    if (!(await actor.spendPush())) return
+    if (!actor.checkPush()) return
 
     const { roll, data } = await CdgRoll.roll({ ...test, pushed: true, isPush: true })
-    return this.#submitStep({ messageId: message.id, type: "push", phase, data, roll: roll.toJSON() })
+    if (!(await this.#submitStep({ messageId: message.id, type: "push", phase, data, roll: roll.toJSON() }))) return
+    await actor.spendPush()
   }
 
   /**
@@ -767,8 +769,9 @@ export default class CdgConfrontation {
       ...defenseSeed(defense),
       postHandler: async (test) => {
         // La défense n'est décomptée que si le Meneur a bien retenu le jet.
-        if (!(await this.#mergeSubTest(message, "defense", test, { defenseMethod: defense }))) return
-        return target.consumeDefense(defense)
+        if (!(await this.#mergeSubTest(message, "defense", test, { defenseMethod: defense }))) return false
+        await target.consumeDefense(defense)
+        return true
       },
     })
   }
