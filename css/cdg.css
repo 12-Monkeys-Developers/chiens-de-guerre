@@ -222,6 +222,14 @@
 .cdg .bubble.filled {
   background: var(--cdg-ink);
 }
+.cdg .bubble[data-action] {
+  position: relative;
+}
+.cdg .bubble[data-action]::after {
+  content: "";
+  position: absolute;
+  inset: -5px -2px;
+}
 cdg-toggle-switch {
   --toggle-switch-height: 20px;
   --toggle-switch-width: 36px;

@@ -112,9 +112,13 @@
               <a class="pool-step" data-action="adjustPool" data-ability="{{id}}" data-delta="1"><i class="fas fa-plus"></i></a>
             </div>
 
-            <div class="improvements" data-tooltip="{{localize 'CDG.ui.improvementsHint'}}">
+            <div class="improvements" data-tooltip="{{#if @root.unlocked}}{{localize 'CDG.ui.improvementsEditHint'}}{{else}}{{localize 'CDG.ui.improvementsHint'}}{{/if}}" {{#if @root.unlocked}}data-tooltip-direction="UP"{{/if}}>
               {{#each (range 1 @root.SYSTEM.ABILITY_MAX_IMPROVEMENTS) as |step|}}
-                <span class="bubble {{#if (gte pool.improvements step)}}filled{{/if}}"></span>
+                {{#if @root.unlocked}}
+                  <a class="bubble {{#if (gte pool.improvements step)}}filled{{/if}}" data-action="setRank" data-target="system.abilities.{{id}}.improvements" data-rank="{{step}}"></a>
+                {{else}}
+                  <span class="bubble {{#if (gte pool.improvements step)}}filled{{/if}}"></span>
+                {{/if}}
               {{/each}}
             </div>
           </li>

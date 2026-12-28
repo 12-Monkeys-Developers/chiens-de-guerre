@@ -49,5 +49,17 @@
     &.filled {
       background: var(--cdg-ink);
     }
+
+    // En édition, la bulle se coche : 7 px sont trop peu à viser, la zone de clic déborde du rond
+    // sans empiéter sur ses voisines (3 px les séparent).
+    &[data-action] {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -5px -2px;
+      }
+    }
   }
 }
